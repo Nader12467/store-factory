@@ -1,0 +1,14 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: store_factory
+      POSTGRES_USER: factory
+      POSTGRES_PASSWORD: factory_change_me
+    ports:
+      - "5432:5432"
+    volumes:
+      - factory_db:/var/lib/postgresql/data
+volumes:
+  factory_db:
